@@ -111,7 +111,7 @@ test('a channel card shows the entered deadline date and its countdown, and note
   const html = renderChannels(plan('health_plan_denial', { plan_type: { choice: 'medicare' } }),
     { plan_grievance: '2026-10-01' }, TODAY);
   assert.match(html, /value="2026-10-01"/);
-  assert.match(html, /DMHC complaint or IMR possible from[^]*2026-10-31[^]*Open now/);
+  assert.match(html, /State review possible from[^]*2026-10-31[^]*Open now/);
   assert.match(html, /class="card note"[^>]*>Your plan uses a federal appeal process/);
 });
 

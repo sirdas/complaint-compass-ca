@@ -94,7 +94,7 @@ async function chipWithoutFocus(page, t) {
 async function chipsFillFocusedLast(page, t) {
   await useDate(page, 'plan_grievance', '2026-11-10');
   t.includes('a date chip fills the focused grievance date and its card updates',
-    (await deadlineResult(page, 'plan_grievance')).text, 'DMHC complaint or IMR possible from 2026-12-10');
+    (await deadlineResult(page, 'plan_grievance')).text, 'State review possible from 2026-12-10');
   await useDate(page, 'dmhc_imr', '2026-11-03');
   const values = {
     plan: await page.inputValue('#deadline-plan_grievance'),

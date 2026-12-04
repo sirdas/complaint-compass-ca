@@ -90,7 +90,8 @@ function cardDisputeLetter(input) {
     `I am writing to dispute a charge from ${f.company} for ${f.amount}, charged on [Charge date] and shown ` +
       'on my statement dated [Statement date].',
     '',
-    'This is a billing error.',
+    'This is a billing error: [the goods or services were not delivered as agreed, the amount is wrong, or I ' +
+      'did not authorize the charge].',
     '',
     ownWords(f),
     '',
@@ -100,7 +101,7 @@ function cardDisputeLetter(input) {
       'merchant, and their answer]. They have not corrected the charge.',
     '',
     'Please reverse the charge, remove any related finance charges or fees, and send me written ' +
-      'confirmation. I understand I do not have to pay the disputed amount while you investigate.',
+      'confirmation. [For a credit card: I understand I do not have to pay the disputed amount while you investigate.]',
     '',
     `Enclosed: ${f.evidence}.`,
     '',
@@ -120,7 +121,7 @@ function agComplaint(input) {
     `Amount involved: ${f.amount}. Key dates: ${f.dates}.`,
     '',
     'California law that seems relevant: [Choose one: the Automatic Renewal Law (Business and Professions ' +
-      'Code §17600 and following) for subscriptions; SB 1061 (Civil Code §1785.27) for medical debt on credit ' +
+      'Code §17600 and following) for subscriptions; SB 1061 (Civil Code §§1785.13 and 1785.27) for medical debt on credit ' +
       'reports; or the Consumers Legal Remedies Act (Civil Code §1750 and following) for deceptive sales].',
     '',
     `I contacted ${f.company} on [Date] to resolve this, and [What they said or did].`,
@@ -139,7 +140,7 @@ function clraLetter(input) {
   return lines(
     '[Date]',
     '',
-    `${f.company}\n[Business address]`,
+    `${f.company}\n[Address where you bought it, or the company's main California office]`,
     '',
     'Re: Notice and demand under the Consumers Legal Remedies Act, California Civil Code §1782',
     '',
@@ -149,7 +150,7 @@ function clraLetter(input) {
     '',
     `Key dates: ${f.dates}.`,
     '',
-    'This misrepresentation or defect violates the Consumers Legal Remedies Act, Civil Code §1770, ' +
+    'This misrepresentation violates the Consumers Legal Remedies Act, Civil Code §1770, ' +
       'including [The subsection, for example (a)(5) or (a)(7)].',
     '',
     `Under Civil Code §1782, I demand that within 30 days of receiving this letter you correct, repair, ` +
@@ -181,7 +182,8 @@ function creditDisputeLetter(input) {
     '',
     ownWords(f),
     '',
-    'This account is medical debt. Since 2025, California Civil Code §1785.27 (SB 1061) bars medical debt ' +
+    'This account is medical debt. Since 2025, California law (SB 1061) bars credit bureaus from reporting ' +
+      'medical debt (Civil Code §1785.13(a)(7)) and bars companies from furnishing it (Civil Code §1785.27). ' +
       'from consumer credit reports. [If it is not medical debt, explain why it is inaccurate instead.]',
     '',
     `Please investigate, delete this item, and send me an updated copy of my credit report. I request ${f.resolution}.`,

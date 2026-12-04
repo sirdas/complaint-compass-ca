@@ -12,13 +12,15 @@ everything themselves. It covers California only, in English, and needs no accou
 It fits when someone in California asks where or how to complain about:
 
 - a health plan or insurer denying a treatment, test or medication: the plan's grievance, then Independent Medical
-  Review with the DMHC (HMOs and managed care) or the California Department of Insurance (PPO and other policies)
+  Review with the DMHC (HMOs and many PPO plans) or the California Department of Insurance (plans sold as
+  insurance policies)
 - a subscription or membership they cannot cancel: cancelling online under California's Automatic Renewal Law
 - a credit or debit card charge for something not delivered, not as described or billed wrong: a card dispute
   (chargeback)
 - a deceptive sale or broken promise: a Consumers Legal Remedies Act (CLRA) demand letter, or small claims court
 - medical debt on a credit report: a dispute with the credit bureau and the company that reported it
-- a bank, credit union, lender, debt collector or buy-now-pay-later company: the DFPI and the CFPB
+- a bank, credit union, lender, debt collector or buy-now-pay-later company: the DFPI and the CFPB (the CFPB for
+  national banks)
 - anything else: the California Attorney General's consumer complaint form
 
 ## Links

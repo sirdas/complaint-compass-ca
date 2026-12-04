@@ -62,7 +62,7 @@ export function todayIso(now = new Date()) {
 export const cardDisputeBy = (statementDate) => addDays(statementDate, 60);
 export const dmhcEligibleFrom = (grievanceFiledDate) => addDays(grievanceFiledDate, 30);
 export const imrApplyBy = (planDecisionDate) => addMonths(planDecisionDate, 6);
-export const clraDamagesFrom = (letterSentDate) => addDays(letterSentDate, 30);
+export const clraDamagesFrom = (letterReceivedDate) => addDays(letterReceivedDate, 30);
 
 // Whole days from today to target; negative once the target has passed.
 export function daysLeft(target, today = todayIso()) {

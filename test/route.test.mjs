@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { route, CHANNELS } from '../public/rules.js';
+import { route, CHANNELS, NOTES } from '../public/rules.js';
 
 const ids = (result) => result.channels.map((c) => c.id);
 
@@ -10,10 +10,11 @@ test('health_plan_denial with an HMO goes to the plan, then DMHC', () => {
   assert.deepEqual(result.notes, []);
 });
 
-test('health_plan_denial with a PPO goes to the plan, then the Department of Insurance', () => {
+// Some PPO plans are DMHC-regulated, so a PPO lists both regulators and says how to tell which.
+test('health_plan_denial with a PPO goes to the plan, then the Department of Insurance or the DMHC', () => {
   const result = route({ issueType: 'health_plan_denial', planType: 'ppo_insurance_policy' });
-  assert.deepEqual(ids(result), ['plan_grievance', 'cdi_imr']);
-  assert.deepEqual(result.notes, []);
+  assert.deepEqual(ids(result), ['plan_grievance', 'cdi_imr', 'dmhc_imr']);
+  assert.deepEqual(result.notes, [NOTES.unknownPlan]);
 });
 
 for (const planType of ['employer_self_funded', 'medicare']) {

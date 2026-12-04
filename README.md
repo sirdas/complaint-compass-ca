@@ -43,12 +43,12 @@ copy it or download it as a `.txt` file, and file it yourself through the offici
 
 | Your problem | Where to file, in order |
 |---|---|
-| Health plan denied a treatment, test or medication | Your plan's grievance, then an Independent Medical Review: the DMHC for HMOs and managed care, or the California Department of Insurance for PPO and other policies |
+| Health plan denied a treatment, test or medication | Your plan's grievance, then an Independent Medical Review: the DMHC for HMOs and many PPO plans, or the California Department of Insurance for plans sold as insurance policies. Your insurance card says which. |
 | A subscription or membership you can't cancel | Cancel online under California's Automatic Renewal Law, a card dispute if you paid by card, the Attorney General, a Consumers Legal Remedies Act (CLRA) demand letter |
 | A card charge for something not delivered, not as described or billed wrong | A dispute (chargeback) with your card issuer, the Attorney General, small claims court |
 | A deceptive sale or broken promise | A CLRA demand letter, a card dispute if you paid by card, the Attorney General, small claims court |
 | Medical debt on your credit report | A dispute with the credit bureau and the company that reported it, the Attorney General |
-| A bank, credit union, lender, debt collector or buy-now-pay-later company | The DFPI, California's financial regulator, and the federal Consumer Financial Protection Bureau (CFPB) |
+| A bank, credit union, lender, debt collector or buy-now-pay-later company | The DFPI, California's financial regulator, and the federal Consumer Financial Protection Bureau (CFPB). For a national bank, the CFPB. |
 | Something else | The California Attorney General's consumer complaint form |
 
 Self-funded employer health plans and Medicare follow federal appeal rules, so for those the app lists your plan's
