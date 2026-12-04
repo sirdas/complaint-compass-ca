@@ -4,16 +4,16 @@ Find where to file your complaint in California, see your deadline, and get a dr
 
 **Live demo:** [complaint-compass-ca.vercel.app](https://complaint-compass-ca.vercel.app/)
 
-Complaint Compass CA is a free, open-source web app for California consumers. Describe a problem with a company in
-plain English. The app works out what kind of problem it is, tells you which state and federal agencies can make the
-company respond and in what order, computes your filing deadlines, and drafts an editable complaint, appeal or demand
-letter for each one.
+Complaint Compass CA is a free, open-source self-help tool for California consumers. Describe a problem with a
+company in plain English. The app works out what kind of problem it is, tells you which state and federal agencies
+can make the company respond and in what order, computes your filing deadlines, and drafts an editable complaint,
+appeal or demand letter for each one.
 
 It covers health insurance denials and Independent Medical Review, subscriptions you can't cancel, credit card
 disputes, deceptive sales, medical debt on your credit report, and problems with banks, lenders and debt collectors.
 
 > **Not legal advice.** Complaint Compass is an information and drafting tool. You review, edit and file everything
-> yourself. The example cases use fictional companies.
+> yourself. See the [Disclaimer](#disclaimer). The example cases use fictional companies.
 
 ![Describe your problem, or start from an example](docs/screenshots/home.png)
 
@@ -143,6 +143,15 @@ public/             The single-page app, with no build step
 test/               Unit and server tests (node --test)
 test/ui/            Browser check (Playwright)
 ```
+
+## Disclaimer
+
+Complaint Compass gives general information and fill-in templates. It is not legal advice, it is not a law firm or
+a legal service, and using it creates no attorney-client relationship. It is provided as is, with no guarantee that
+it is complete, accurate or current. Laws, agency rules and deadlines change, so confirm with the agency before you
+rely on a deadline. For advice about your situation, talk to a lawyer or a legal aid organization.
+
+The legal details were last reviewed in December 2026.
 
 ## License
 

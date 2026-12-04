@@ -1,7 +1,7 @@
 # Complaint Compass CA
 
-> Free, open-source web app that helps California consumers find where to file a complaint against a company, the
-> filing deadline, and an editable draft complaint or letter. It is an information and drafting tool, not legal
+> Free, open-source self-help tool that helps California consumers find where to file a complaint against a company,
+> the filing deadline, and an editable draft complaint or letter. It is an information and drafting tool, not legal
 > advice.
 
 The user describes the problem in plain English. The app identifies the kind of problem, lists the state and federal

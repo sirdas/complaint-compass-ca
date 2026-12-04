@@ -132,6 +132,10 @@ a {
   font-size: 0.875rem;
 }
 
+.site-footer p + p {
+  margin-top: 8px;
+}
+
 /* Cards and sections */
 
 .card {
