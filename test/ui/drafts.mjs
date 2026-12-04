@@ -50,11 +50,11 @@ function sendDateEvent(page, channelId, value, type) {
 }
 
 async function companyAndImrDraft(page, t) {
-  t.same('check 4: the Company field reads Golden Valley Health Plan', await page.inputValue('#fact-company'), COMPANY);
+  t.same('the Company field reads Golden Valley Health Plan', await page.inputValue('#fact-company'), COMPANY);
   await page.click(draftButton('dmhc_imr'));
-  t.same('check 4: Draft on the DMHC card opens the IMR summary', await textOf(page, '#draft-title'),
+  t.same('Draft on the DMHC card opens the IMR summary', await textOf(page, '#draft-title'),
     `Draft: ${TEMPLATE_TITLES.imr_summary}`);
-  t.includes('check 4: the IMR summary names Golden Valley Health Plan', await page.inputValue('#draft-text'), COMPANY);
+  t.includes('the IMR summary names Golden Valley Health Plan', await page.inputValue('#draft-text'), COMPANY);
 }
 
 async function dmhcDeadline(page, t, triageSent) {
@@ -63,20 +63,20 @@ async function dmhcDeadline(page, t, triageSent) {
   await page.focus('#deadline-dmhc_imr');
   await page.keyboard.type('11202026');
   const typed = byCountdown(daysLeft('2027-05-20', today));
-  t.same('check 5: typing 2026-11-20 on the DMHC card shows Apply by 2027-05-20 and its countdown',
+  t.same('typing 2026-11-20 on the DMHC card shows Apply by 2027-05-20 and its countdown',
     await deadlineResult(page, 'dmhc_imr'), { text: `Apply by 2027-05-20 ${typed.text}`, red: typed.red });
   const close = closeDecisionDate(today);
   await sendDateEvent(page, 'dmhc_imr', close.date, 'input');
-  t.same(`check 5: an input event alone updates the card, and ${close.left} days left shows red`,
+  t.same(`an input event alone updates the card, and ${close.left} days left shows red`,
     await deadlineResult(page, 'dmhc_imr'),
     { text: `Apply by ${imrApplyBy(close.date)} ${byCountdown(close.left).text}`, red: true });
   await sendDateEvent(page, 'dmhc_imr', '2026-01-01', 'change');
-  t.same('check 5: a change event alone updates the card, and a past date shows Passed',
+  t.same('a change event alone updates the card, and a past date shows Passed',
     await deadlineResult(page, 'dmhc_imr'), { text: `Apply by 2026-07-01 ${PASSED_MESSAGE}`, red: true });
   await page.fill('#deadline-dmhc_imr', '');
   t.same('clearing the date removes the computed date and countdown', await deadlineResult(page, 'dmhc_imr'),
     { text: '', red: false });
-  t.same('check 5: no new analysis ran while dates changed', triageSent.length, sentBefore);
+  t.same('no new analysis ran while dates changed', triageSent.length, sentBefore);
 }
 
 async function useDate(page, inputChannelId, date) {
@@ -84,7 +84,7 @@ async function useDate(page, inputChannelId, date) {
   await page.click(`[data-action="use-date"][data-date="${date}"]`);
 }
 
-// Review focus 5: right after an analysis no date input has had focus, so a chip only explains.
+// right after an analysis no date input has had focus, so a chip only explains.
 async function chipWithoutFocus(page, t) {
   await useDate(page, null, '2026-11-10');
   t.same('a date chip with no date box selected only explains what to do',
@@ -129,16 +129,16 @@ async function copyAndDownload({ page, ...t }) {
   await page.keyboard.type(' Edited in the browser check.');
   const text = await page.inputValue('#draft-text');
   await page.click('[data-action="copy"]');
-  t.same('check 6: Copy reports success', await draftStatus(page), 'Copied to the clipboard.');
-  t.same('check 6: Copy puts the edited draft on the clipboard',
+  t.same('Copy reports success', await draftStatus(page), 'Copied to the clipboard.');
+  t.same('Copy puts the edited draft on the clipboard',
     await page.evaluate(() => navigator.clipboard.readText()), text);
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-action="download"]')]);
-  t.same('check 6: Download .txt names the file for the channel', download.suggestedFilename(),
+  t.same('Download .txt names the file for the channel', download.suggestedFilename(),
     'complaint-compass-dmhc-imr.txt');
-  t.same('check 6: the downloaded file holds the edited draft', await readFile(await download.path(), 'utf8'), text);
+  t.same('the downloaded file holds the edited draft', await readFile(await download.path(), 'utf8'), text);
 }
 
 export const DRAFT_JOURNEYS = [
   { name: 'Health case: Company, IMR draft, DMHC deadline and date chips (checks 4 and 5)', run: healthDeadlines },
-  { name: 'Copy and Download .txt (check 6)', run: copyAndDownload },
+  { name: 'Copy and Download .txt', run: copyAndDownload },
 ];

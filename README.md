@@ -1,6 +1,6 @@
 # Complaint Compass CA
 
-Find the right place to complain in California, the deadline, and a strong draft.
+Find where to file your complaint in California, see your deadline, and get a draft letter.
 
 **Live demo:** [complaint-compass-ca.vercel.app](https://complaint-compass-ca.vercel.app/)
 

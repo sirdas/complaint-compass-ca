@@ -112,7 +112,7 @@ export function createHandler({ log = console.log, publicDir = PUBLIC_DIR, ...op
 
 export const createServer = (options) => http.createServer(createHandler(options));
 
-// A local .env is optional: turns and CI pass settings through the environment, which wins.
+// A local .env is optional: settings already in the environment win over it.
 function loadDotEnv() {
   const file = path.resolve(process.cwd(), '.env');
   if (!existsSync(file)) return;

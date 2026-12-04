@@ -21,6 +21,9 @@ function facts(input = {}) {
 
 const lines = (...parts) => parts.join('\n');
 
+// The user's description is pasted as written, under a note to edit it for the reader.
+const ownWords = (f) => lines('[Edit this for the reader: keep the facts, in order]', `In my own words: ${f.story}`);
+
 function imrSummary(input) {
   const f = facts(input);
   return lines(
@@ -32,7 +35,7 @@ function imrSummary(input) {
     '',
     'Denial reason, quoted from the plan\'s letter: "[Copy the exact reason from the denial letter]".',
     '',
-    `What happened: ${f.story}`,
+    ownWords(f),
     '',
     'Why it is medically necessary: [Explain your symptoms, how long you have had them, the treatments ' +
       'already tried, and why your doctor says this service is needed now].',
@@ -56,7 +59,7 @@ function dfpiCfpb(input) {
     `My name is ${f.name}. I am filing this complaint about ${f.company}, a financial company I have an ` +
       'account or loan with. Account number, last 4 digits only: [XXXX].',
     '',
-    `What happened: ${f.story}`,
+    ownWords(f),
     '',
     `Amount involved: ${f.amount}. Key dates: ${f.dates}.`,
     '',
@@ -87,7 +90,9 @@ function cardDisputeLetter(input) {
     `I am writing to dispute a charge from ${f.company} for ${f.amount}, charged on [Charge date] and shown ` +
       'on my statement dated [Statement date].',
     '',
-    `This is a billing error. ${f.story}`,
+    'This is a billing error.',
+    '',
+    ownWords(f),
     '',
     `Other key dates: ${f.dates}.`,
     '',
@@ -110,7 +115,7 @@ function agComplaint(input) {
     '',
     `My name is ${f.name}, and I live in California. I am filing a complaint against ${f.company}.`,
     '',
-    `What happened: ${f.story}`,
+    ownWords(f),
     '',
     `Amount involved: ${f.amount}. Key dates: ${f.dates}.`,
     '',
@@ -138,9 +143,11 @@ function clraLetter(input) {
     '',
     'Re: Notice and demand under the Consumers Legal Remedies Act, California Civil Code §1782',
     '',
-    `On ${f.dates}, I bought [Goods or services] from ${f.company} for ${f.amount}.`,
+    `On [Purchase date], I bought [Goods or services] from ${f.company} for ${f.amount}.`,
     '',
-    `${f.story}`,
+    ownWords(f),
+    '',
+    `Key dates: ${f.dates}.`,
     '',
     'This misrepresentation or defect violates the Consumers Legal Remedies Act, Civil Code §1770, ' +
       'including [The subsection, for example (a)(5) or (a)(7)].',
@@ -172,7 +179,7 @@ function creditDisputeLetter(input) {
     `I dispute the following account on my credit report: ${f.company}, account number ending in [XXXX], ` +
       `balance ${f.amount}. Dates: ${f.dates}.`,
     '',
-    `${f.story}`,
+    ownWords(f),
     '',
     'This account is medical debt. Since 2025, California Civil Code §1785.27 (SB 1061) bars medical debt ' +
       'from consumer credit reports. [If it is not medical debt, explain why it is inaccurate instead.]',
@@ -194,7 +201,7 @@ function cancelRequest(input) {
     '',
     `I am cancelling my subscription or membership, account [Account number or email], effective immediately.`,
     '',
-    `${f.story}`,
+    ownWords(f),
     '',
     `Key dates: ${f.dates}.`,
     '',

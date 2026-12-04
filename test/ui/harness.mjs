@@ -63,7 +63,7 @@ function compareProblems(problems, expected) {
 function pageHealthCheck(t, health, expectedProblems) {
   const { unexpected, missing } = compareProblems(summarize(health, 'mock').problems, expectedProblems);
   const detail = [...unexpected.map((p) => `unexpected: ${p}`), ...missing.map((p) => `expected but not seen: ${p}`)];
-  t.check('check 8: no console errors, page errors or failed requests, and every /api/triage answer was HTTP 200 ' +
+  t.check('no console errors, page errors or failed requests, and every /api/triage answer was HTTP 200 ' +
     'in mock mode' + (expectedProblems.length ? ` (besides the ${expectedProblems.length} caused on purpose)` : ''),
   detail.length === 0, detail.join('; '));
 }

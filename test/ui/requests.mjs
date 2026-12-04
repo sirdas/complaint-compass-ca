@@ -17,12 +17,12 @@ const buttonState = (page) => page.$eval('#analyze', (b) => ({ disabled: b.disab
 async function redaction({ page, ...t }) {
   await page.fill('#complaint', WITH_SSN);
   const { sent } = await analyze(page);
-  t.includes('check 7: the request body has [REDACTED]', sent.text, 'My SSN is [REDACTED].');
-  t.check('check 7: the request body does not have the number',
+  t.includes('the request body has [REDACTED]', sent.text, 'My SSN is [REDACTED].');
+  t.check('the request body does not have the number',
     !sent.text.includes(SSN) && !sent.text.includes(SSN.replaceAll('-', '')), `sent ${JSON.stringify(sent.text)}`);
-  t.same('check 7: the redaction notice shows a count of 1', await visibleText(page, '#redaction-notice'),
+  t.same('the redaction notice shows a count of 1', await visibleText(page, '#redaction-notice'),
     redactionNotice(1));
-  t.includes('check 7: the notice names the count', await textOf(page, '#redaction-notice'), 'Removed 1 number');
+  t.includes('the notice names the count', await textOf(page, '#redaction-notice'), 'Removed 1 number');
 }
 
 async function emptyText(page, t, triageSent) {
@@ -52,7 +52,7 @@ async function readableErrors({ page, triageSent, ...t }) {
 }
 
 export const REQUEST_JOURNEYS = [
-  { name: 'Redaction before sending (check 7)', run: redaction },
+  { name: 'Redaction before sending', run: redaction },
   {
     name: 'Readable 400 and 502 messages',
     run: readableErrors,

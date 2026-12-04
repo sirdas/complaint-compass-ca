@@ -18,7 +18,7 @@ import {
 
 export const CLOSE_DAYS = 7; // a 'by' countdown at or under this many days turns red
 export const PASSED_MESSAGE = 'Passed — check the agency site, late filings are sometimes accepted';
-export const NETWORK_MESSAGE = 'Could not reach Complaint Compass. Check that the server is running, then try again.';
+export const NETWORK_MESSAGE = 'Could not reach Complaint Compass. Check your connection, then try again.';
 export const FACT_KEYS = ['name', 'company', 'amount', 'resolution'];
 
 const CHANNEL_BY_ID = Object.fromEntries(CHANNELS.map((channel) => [channel.id, channel]));

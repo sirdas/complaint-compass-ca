@@ -104,6 +104,7 @@ a {
 .tagline {
   margin-top: 6px;
   color: var(--muted);
+  text-wrap: balance;
 }
 
 .badge {

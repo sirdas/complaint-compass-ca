@@ -149,6 +149,8 @@ export function renderDraft(draft, channel) {
   return `<section class="card draft fade" aria-labelledby="draft-title">` +
     `<h2 id="draft-title" class="card-title" tabindex="-1">Draft: ${esc(TEMPLATE_TITLES[channel.templateId])}</h2>` +
     `<p class="muted">For: ${esc(channel.name)}</p>` +
+    `<p class="muted">Your description is pasted as written under "In my own words". Edit it for the reader, ` +
+    `and add back any number marked [REDACTED] if they need it.</p>` +
     `<label for="draft-text">Your draft. Fill in the [brackets] and edit anything here.</label>\n` +
     `<textarea id="draft-text" rows="16">${esc(draft.text)}</textarea>` +
     `<div class="actions"><button type="button" class="button primary" data-action="copy">Copy</button>` +

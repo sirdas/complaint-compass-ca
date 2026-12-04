@@ -2,7 +2,7 @@
 // present.js) against a mock-mode server, and exits non-zero on any failed check or browser error.
 // It covers what npm test (node --test on the pure functions and the server) cannot reach. It
 // needs the dev dependencies (pnpm install) and makes no live call. Journeys run in separate
-// browser contexts, as many at once as MORROW_TEST_WORKERS allows.
+// browser contexts, one fewer at once than the CPUs.
 
 import { mkdtempSync, rmSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
@@ -17,9 +17,9 @@ import { ROUTING_JOURNEYS } from './routing.mjs';
 
 const JOURNEYS = [...ROUTING_JOURNEYS, ...DRAFT_JOURNEYS, ...REQUEST_JOURNEYS];
 
-// MORROW_TEST_WORKERS when set; otherwise one fewer than the CPUs, as node --test does.
-function workerCount(env = process.env) {
-  const wanted = Number.parseInt(env.MORROW_TEST_WORKERS, 10) || availableParallelism() - 1;
+// One fewer than the CPUs, as node --test does.
+function workerCount() {
+  const wanted = availableParallelism() - 1;
   return Math.max(1, Math.min(JOURNEYS.length, wanted));
 }
 

@@ -22,20 +22,20 @@ const draftOpenFor = (page) => page.$eval('#draft', (slot) => slot.querySelector
 
 async function routedCase(page, t, example) {
   await analyze(page);
-  t.same(`check 1: "${example.label}" renders the issue card, checklist, key facts and channels in order`,
+  t.same(`"${example.label}" renders the issue card, checklist, key facts and channels in order`,
     await page.$$eval('#results h2', (headings) => headings.map((h) => h.id)), RESULT_HEADINGS);
-  t.same(`check 1: "${example.label}" ranks the channels`, await channelIds(page), ROUTES[example.id]);
+  t.same(`"${example.label}" ranks the channels`, await channelIds(page), ROUTES[example.id]);
   const cost = await textOf(page, '#cost');
-  t.check(`check 8: "${example.label}" shows the cost readout at $0.00`, COST.test(cost),
+  t.check(`"${example.label}" shows the cost readout at $0.00`, COST.test(cost),
     `got ${JSON.stringify(cost)}`);
 }
 
 async function chipsAndRouting({ page, triageSent, ...t }) {
-  t.same('check 8: the badge reads "Mock mode" on first load', await textOf(page, '#mode-badge'), 'Mock mode');
-  t.same('check 8: loading the page sent no /api/triage request', triageSent.length, 0);
+  t.same('the badge reads "Mock mode" on first load', await textOf(page, '#mode-badge'), 'Mock mode');
+  t.same('loading the page sent no /api/triage request', triageSent.length, 0);
   for (const example of EXAMPLES) {
     await chooseExample(page, example.id);
-    t.same(`check 1: the "${example.label}" chip fills the textarea`, await page.inputValue('#complaint'),
+    t.same(`the "${example.label}" chip fills the textarea`, await page.inputValue('#complaint'),
       example.text);
     if (ROUTES[example.id]) await routedCase(page, t, example);
   }
@@ -80,18 +80,18 @@ async function missingItem(page, key) {
 async function vagueChooser(page, t) {
   await chooseExample(page, 'vague');
   await analyze(page);
-  t.same('check 2: the vague case opens "Which fits best?" with three options',
+  t.same('the vague case opens "Which fits best?" with three options',
     await page.$$eval('#issue fieldset.chooser [data-action="pick-issue"]', (b) => b.length), 3);
-  t.same('check 2: no channel cards show before a pick', await channelIds(page), []);
+  t.same('no channel cards show before a pick', await channelIds(page), []);
   for (const key of ['has_company', 'has_amount', 'has_dates']) {
-    t.same(`check 2: the checklist marks ${COMPLETENESS_LABELS[key]} ✗ with its hint`, await missingItem(page, key),
+    t.same(`the checklist marks ${COMPLETENESS_LABELS[key]} ✗ with its hint`, await missingItem(page, key),
       { missing: true, symbol: '✗', hint: COMPLETENESS_HINTS[key] });
   }
   await pickIssue(page, 'subscription_cancel');
-  t.same('check 2: picking Subscription shows the subscription channels', await channelIds(page), SUBSCRIPTION_PICKED);
+  t.same('picking Subscription shows the subscription channels', await channelIds(page), SUBSCRIPTION_PICKED);
 }
 
-// Review focus 1: Re-check keeps a typed key fact and the pick.
+// Re-check keeps a typed key fact and the pick.
 async function recheckKeeps(page, t) {
   await page.fill('#fact-company', 'Typed Gym LLC');
   await page.focus('#complaint');
@@ -103,7 +103,7 @@ async function recheckKeeps(page, t) {
   t.same('Re-check keeps the pick and its channels', await channelIds(page), SUBSCRIPTION_PICKED);
 }
 
-// Review focus 2: a re-route keeps a draft whose channel is still listed and closes one that is not.
+// a re-route keeps a draft whose channel is still listed and closes one that is not.
 async function rerouteDraft(page, t) {
   await page.click('[data-action="draft"][data-channel="ag_complaint"]');
   await page.click('[data-action="change-issue"]');
@@ -123,16 +123,16 @@ async function chooserAndPicks({ page, ...t }) {
 async function urgentBanner({ page, ...t }) {
   await page.fill('#complaint', URGENT_TEXT);
   await analyze(page);
-  t.same('check 3: an urgent health text shows the urgent banner',
+  t.same('an urgent health text shows the urgent banner',
     squash(await page.$eval('#urgent', (slot) => slot.querySelector('[role="alert"]')?.textContent)), URGENT_MESSAGE);
   await chooseExample(page, 'health');
   await analyze(page);
-  t.same('check 3: the health case shows no urgent banner', await page.$eval('#urgent', (slot) => slot.innerHTML), '');
+  t.same('the health case shows no urgent banner', await page.$eval('#urgent', (slot) => slot.innerHTML), '');
 }
 
 export const ROUTING_JOURNEYS = [
   { name: 'Example chips, Analyze and the ranked channels (checks 1 and 8)', run: chipsAndRouting },
   { name: 'Analyze busy state', run: busyState },
-  { name: 'Low-confidence chooser, picks and Re-check (check 2)', run: chooserAndPicks },
-  { name: 'Urgent banner (check 3)', run: urgentBanner },
+  { name: 'Low-confidence chooser, picks and Re-check', run: chooserAndPicks },
+  { name: 'Urgent banner', run: urgentBanner },
 ];
