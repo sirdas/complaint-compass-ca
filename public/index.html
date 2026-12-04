@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complaint Compass CA</title>
+  <meta name="description" content="Find the right place to complain in California, the deadline, and a strong draft.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/results.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the complaint form</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand-row">
+        <h1 class="brand">Complaint Compass CA</h1>
+        <span id="mode-badge" class="badge" data-mode="unknown" role="status">Checking mode…</span>
+      </div>
+      <p class="tagline">Find the right place to complain in California, the deadline, and a strong draft.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="card input-card" aria-labelledby="input-title">
+      <form id="triage-form" novalidate>
+        <h2 id="input-title" class="card-title">Describe your problem</h2>
+        <label for="complaint">What happened?</label>
+        <textarea id="complaint" name="complaint" rows="7"
+          placeholder="What happened? Include the company, amount, dates, and what you want."></textarea>
+        <p class="muted" id="examples-label">Or try an example:</p>
+        <div id="example-chips" class="chips" role="group" aria-labelledby="examples-label"></div>
+        <div class="form-actions">
+          <button type="submit" id="analyze" class="button primary">Analyze</button>
+        </div>
+        <p id="redaction-notice" class="notice" role="status" hidden></p>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <div id="results" class="results" hidden>
+      <div id="urgent"></div>
+      <div id="issue"></div>
+      <div id="checklist"></div>
+      <div id="facts"></div>
+      <div id="channels"></div>
+      <div id="draft"></div>
+      <div id="cost"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Complaint Compass is an information and drafting tool, not legal advice. You review, edit, and file
+        everything yourself. Text you enter (after redaction) is sent through OpenRouter to Perplexity's decision
+        model for classification and is not stored by this app.</p>
+    </div>
+  </footer>
+</body>
+</html>
