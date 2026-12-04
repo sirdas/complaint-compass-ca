@@ -1,0 +1,28 @@
+# Complaint Compass CA
+
+> Free, open-source web app that helps California consumers find where to file a complaint against a company, the
+> filing deadline, and an editable draft complaint or letter. It is an information and drafting tool, not legal
+> advice.
+
+The user describes the problem in plain English. The app identifies the kind of problem, lists the state and federal
+channels that can make the company respond in the order to use them, computes deadlines from the dates the user
+enters, and drafts a complaint, appeal or demand letter for each channel. The user reviews, edits and files
+everything themselves. It covers California only, in English, and needs no account.
+
+It fits when someone in California asks where or how to complain about:
+
+- a health plan or insurer denying a treatment, test or medication: the plan's grievance, then Independent Medical
+  Review with the DMHC (HMOs and managed care) or the California Department of Insurance (PPO and other policies)
+- a subscription or membership they cannot cancel: cancelling online under California's Automatic Renewal Law
+- a credit or debit card charge for something not delivered, not as described or billed wrong: a card dispute
+  (chargeback)
+- a deceptive sale or broken promise: a Consumers Legal Remedies Act (CLRA) demand letter, or small claims court
+- medical debt on a credit report: a dispute with the credit bureau and the company that reported it
+- a bank, credit union, lender, debt collector or buy-now-pay-later company: the DFPI and the CFPB
+- anything else: the California Attorney General's consumer complaint form
+
+## Links
+
+- [Complaint Compass CA](https://complaint-compass-ca.vercel.app/): the app
+- [README](https://github.com/sirdas/complaint-compass-ca#readme): what it covers, how it works, and how to run it
+- [Source code](https://github.com/sirdas/complaint-compass-ca): MIT license

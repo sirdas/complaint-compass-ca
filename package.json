@@ -3,6 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "description": "Find the right place to complain in California, the deadline, and a strong draft.",
+  "keywords": [
+    "consumer-protection",
+    "consumer-complaint",
+    "california",
+    "legaltech",
+    "access-to-justice",
+    "civic-tech",
+    "health-insurance",
+    "independent-medical-review",
+    "medical-debt",
+    "chargeback",
+    "cfpb",
+    "complaint-letter",
+    "llm",
+    "openrouter",
+    "punksoftware"
+  ],
+  "homepage": "https://complaint-compass-ca.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sirdas/complaint-compass-ca.git"
+  },
   "license": "MIT",
   "type": "module",
   "engines": {
